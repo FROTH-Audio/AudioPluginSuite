@@ -298,6 +298,26 @@ def build_pdf(manual_path, output_path):
     if not renderer.story:
         raise ValueError(f"{manual_path}: no content to render")
 
+    # Every shipped manual carries the project's disclaimer, from one source of truth
+    # (DISCLAIMER.md at the repository root; its own title is dropped, the manual
+    # already has a heading).
+    disclaimer = ROOT / "DISCLAIMER.md"
+    if disclaimer.is_file():
+        text = disclaimer.read_text("utf-8")
+        if text.startswith("# "):
+            text = text.split("\n", 1)[1]
+        disclaimer_html = markdown.markdown(
+            text, extensions=["tables", "fenced_code", "sane_lists"])
+        disclaimer_parser = HtmlTreeParser()
+        disclaimer_parser.feed(disclaimer_html)
+        disclaimer_parser.close()
+        renderer.story.extend([
+            Spacer(1, 10),
+            HRFlowable(width="100%", thickness=0.6, color=colors.HexColor("#B7C3C7")),
+            Spacer(1, 8),
+        ])
+        renderer.blocks(disclaimer_parser.root)
+
     plugin_name = manual_path.parent.name
 
     def draw_footer(canvas, document):

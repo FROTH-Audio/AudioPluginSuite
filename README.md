@@ -1,13 +1,13 @@
-<p align="center">
-  <img src="docs/images/froth-audio-suite.png" alt="FROTH Audio plugin suite banner" width="100%">
+<p>
+  <img src="docs/images/froth-audio-suite.png" alt="FROTH Audio plugin suite banner" width="1600">
 </p>
 
-<p align="center">
+<p>
   <b>Plugins that bend phase, drive and groove.</b><br>
   VST3, Audio Unit and Standalone. Each plugin has its own accent colour and a live visualiser.
 </p>
 
-<p align="center">
+<p>
   <a href="https://github.com/FROTH-Audio/AudioPluginSuite/actions/workflows/build.yml"><img src="https://github.com/FROTH-Audio/AudioPluginSuite/actions/workflows/build.yml/badge.svg" alt="Build"></a>
   <img src="https://img.shields.io/badge/C%2B%2B-17-00599C?logo=cplusplus&logoColor=white" alt="C++17">
   <img src="https://img.shields.io/badge/JUCE-9.0.5-8A2BE2" alt="JUCE 9.0.5">
@@ -19,8 +19,8 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPLv3-blue.svg" alt="License: GPL v3"></a>
 </p>
 
-<p align="center">
-  <a href="https://ko-fi.com/F6A42BALAS"><img src="https://ko-fi.com/img/githubbutton_sm.svg", alt="Ko-Fi"></a><br>
+<p>
+  <a href="https://ko-fi.com/F6A42BALAS"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Ko-Fi"></a><br>
   <a href="https://www.buymeacoffee.com/tfroehlich82" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-red.png" alt="Buy Me a Coffee" style="height: 60px !important;width: 217px !important;"></a>
 </p>
 
@@ -29,52 +29,52 @@
 ## The plugins
 
 FROTH Audio makes plugins that work on sound at the level of its structure: the phase of each frequency, the shape of each peak, and the timing of each note.
-<table align="center">
+<table>
 <tr style="border-bottom: 2px solid #333;">
 <th colspan="3" style="padding: 15px; font-size: 1.2em; color: #666;">The Plugins</th>
 </tr>
 <tr>
-<td align="center"><img src="modules/suite_ui/brand/lockup_spectral_drift.png" width="200" alt="FROTH Audio Spectral Drift"></td>
+<td><img src="modules/suite_ui/brand/lockup_spectral_drift.png" width="200" alt="FROTH Audio Spectral Drift"></td>
 <td><b>Spectral Drift Shifter</b><br><sub>Audio effect</sub></td>
 <td>Phase, bent into motion.<br>FFT drift of every frequency bin, with shift, tilt, gate and feedback.</td>
 </tr>
 <tr>
-<td align="center"><img src="modules/suite_ui/brand/lockup_dynamic_saturation.png" width="200" alt="FROTH Audio Dynamic Saturation"></td>
+<td><img src="modules/suite_ui/brand/lockup_dynamic_saturation.png" width="200" alt="FROTH Audio Dynamic Saturation"></td>
 <td><b>Dynamic Saturation Companion</b><br><sub>Audio effect</sub></td>
 <td>Drive that listens.<br>Tube, Tape and Diode shaping at 2× oversampling, driven by the envelope.</td>
 </tr>
 <tr>
-<td align="center"><img src="modules/suite_ui/brand/lockup_micro_timing_chaos.png" width="200" alt="FROTH Audio Micro-Timing Chaos"></td>
+<td><img src="modules/suite_ui/brand/lockup_micro_timing_chaos.png" width="200" alt="FROTH Audio Micro-Timing Chaos"></td>
 <td><b>Micro-Timing Chaos</b><br><sub>MIDI sequencer</sub></td>
 <td>A groove that never plays the same way twice.<br>A fixed pattern, moved in time, pitch and velocity by a Lorenz attractor.</td>
 </tr>
 <tr>
-<td align="center"><img src="modules/suite_ui/brand/lockup_sgraffito.png" width="200" alt="FROTH Audio Sgraffito"></td>
+<td><img src="modules/suite_ui/brand/lockup_sgraffito.png" width="200" alt="FROTH Audio Sgraffito"></td>
 <td><b>Sgraffito Memory Sampler</b><br><sub>Memory sampler</sub></td>
 <td>Traces in memory, frozen in time.<br>Memory traces, tape stop, ghost notes, scale lock and a granular cloud.</td>
 </tr>
 <tr>
-<td align="center"><img src="modules/suite_ui/brand/lockup_stereo_tool.png" width="200" alt="FROTH Audio Stereo Tool Effect"></td>
+<td><img src="modules/suite_ui/brand/lockup_stereo_tool.png" width="200" alt="FROTH Audio Stereo Tool Effect"></td>
 <td><b>Stereo Tool Effect</b><br><sub>Stereo tool</sub></td>
 <td>Widen, narrow or saturate a stereo image.<br>Mid/side width, tanh drive and a dry/wet mix.</td>
 </tr>
 <tr>
-<td align="center"><img src="modules/suite_ui/brand/lockup_midi_effect.png" width="200" alt="FROTH Audio MIDI Chord Arp Scale Tool"></td>
+<td><img src="modules/suite_ui/brand/lockup_midi_effect.png" width="200" alt="FROTH Audio MIDI Chord Arp Scale Tool"></td>
 <td><b>MIDI Chord Arp Scale Tool</b><br><sub>Instrument</sub></td>
 <td>Every note becomes a chord.<br>Scale quantisation, chord qualities, arp ordering, octave and velocity shaping.</td>
 </tr>
 <tr>
-<td align="center"><img src="modules/suite_ui/brand/lockup_multiband_saturation.png" width="200" alt="FROTH Audio Multiband Saturation"></td>
+<td><img src="modules/suite_ui/brand/lockup_multiband_saturation.png" width="200" alt="FROTH Audio Multiband Saturation"></td>
 <td><b>MultiSat</b><br><sub>Saturation</sub></td>
 <td>Saturate the lows and the highs separately.<br>A two-band split, each band with its own drive, envelope and tone.</td>
 </tr>
 <tr>
-<td align="center"><img src="modules/suite_ui/brand/lockup_cyclical.png" width="200" alt="FROTH Audio Cyclical"></td>
+<td><img src="modules/suite_ui/brand/lockup_cyclical.png" width="200" alt="FROTH Audio Cyclical"></td>
 <td><b>Cyclical</b><br><sub>Loop instrument</sub></td>
 <td>Four loops, one instrument.<br>Regions, speed, reverse and ping-pong, granular playback, quantised to the host grid.</td>
 </tr>
 <tr>
-<td align="center"><img src="modules/suite_ui/brand/lockup_groovemutator.png" width="200" alt="FROTH Audio Groove Mutator"></td>
+<td><img src="modules/suite_ui/brand/lockup_groovemutator.png" width="200" alt="FROTH Audio Groove Mutator"></td>
 <td><b>Groove Mutator</b><br><sub>MIDI groove instrument</sub></td>
 <td>A beat that writes itself.<br>Eight mutated percussion lanes behind one trigger key: Euclid patterns, fills and a musical mutation tick.</td>
 </tr>
@@ -114,6 +114,7 @@ FROTH Audio makes plugins that work on sound at the level of its structure: the 
 - [Contributing](#contributing)
 - [Support development](#support-development)
 - [License](#license)
+- [Disclaimer](#disclaimer)
 
 ---
 
@@ -955,6 +956,10 @@ This project is licensed under the **GNU General Public License v3.0**. See [LIC
 
 The project builds on JUCE, which is available under the GPLv3 from its vendor. Because this project is GPLv3, JUCE is used under its GPLv3 option; distribution stays under the GPL. See the [JUCE licensing terms](https://juce.com/juce-7-licence/).
 
+## Disclaimer
+
+These plugins are provided **"as is", without warranty of any kind**. FROTH Audio and the author are **not liable for any damage or loss** caused by their use, including hearing or equipment damage from loud audio output, and lost sessions or presets. Use them at your own risk, keep monitoring levels safe and back up your work. Product names and trademarks belong to their respective owners; the plugins are not affiliated with any DAW, drum library or hardware manufacturer. See [DISCLAIMER.md](DISCLAIMER.md) for the full notice. Nothing there limits your GPLv3 rights.
+
 ---
 
-<p align="center"><sub>FROTH Audio. JUCE is a trademark of its respective owner. VST is a trademark of Steinberg Media Technologies GmbH.</sub></p>
+<p><sub>FROTH Audio. JUCE is a trademark of its respective owner. VST is a trademark of Steinberg Media Technologies GmbH.</sub></p>
