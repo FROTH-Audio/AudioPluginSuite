@@ -57,7 +57,7 @@ You may not use these plugins for:
 
 FROTH Audio respects the intellectual property rights of others. If you believe any content 
 on our GitHub repository (https://github.com/FROTH-Audio/AudioPluginSuite) infringes your 
-copyright, please contact us at [your-email] with:
+copyright, please contact us at tfroehlich82@gmx.ch with:
 1. Identification of the copyrighted work
 2. Identification of the allegedly infringing material and its location
 3. Statement of good faith belief that the use is not authorized
@@ -82,6 +82,6 @@ compatibility.
 
 ## Governing Law
 
-This disclaimer shall be governed by the laws of [Your State/Country]. The parties agree 
-to submit to the exclusive jurisdiction of the courts located in [County, State] or resolve 
+This disclaimer shall be governed by the laws of Switzerland. The parties agree 
+to submit to the exclusive jurisdiction of the courts located in Switzerland or resolve 
 disputes through binding arbitration.
