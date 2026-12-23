@@ -13,12 +13,15 @@
   <img src="https://img.shields.io/badge/JUCE-9.0.5-8A2BE2" alt="JUCE 9.0.5">
   <img src="https://img.shields.io/badge/formats-VST3%20%7C%20AU%20%7C%20Standalone-informational" alt="Formats">
   <img src="https://img.shields.io/badge/platforms-Windows%20%7C%20macOS-lightgrey" alt="Platforms">
+  <a href="https://github.com/FROTH-Audio/AudioPluginSuite/discussions"><img src="https://img.shields.io/badge/Discussions-Active-blue" alt="Discussions"></a>
+  <a href="https://github.com/FROTH-Audio/AudioPluginSuite/blob/main/CONTRIBUTING.md"><img src="https://img.shields.io/badge/Contributions-Welcome-green" alt="Contributions Welcome"></a>
+  <a href="https://github.com/sponsors/FROTH-Audio"><img src="https://img.shields.io/github/sponsors/FROTH-Audio?style=flat-square" alt="Sponsor"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPLv3-blue.svg" alt="License: GPL v3"></a>
 </p>
 
 <p align="center">
   <a href="https://ko-fi.com/F6A42BALAS"><img src="https://ko-fi.com/img/githubbutton_sm.svg", alt="Ko-Fi"></a><br>
-  <a href="https://www.buymeacoffee.com/tfroehlich82" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-red.png" alt="Buy Me a Coffee" style="height: 60px !important;width: 217px !important;" ></a>
+  <a href="https://www.buymeacoffee.com/tfroehlich82" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-red.png" alt="Buy Me a Coffee" style="height: 60px !important;width: 217px !important;"></a>
 </p>
 
 ---
@@ -912,11 +915,34 @@ The build runs before the tests, since CTest needs the test executables to exist
 
 ## Contributing
 
-Issues and pull requests are welcome. Before opening a pull request:
+We welcome contributions! Please read our [Contributing Guide](CONTRIBUTING.md) for detailed information on:
 
-1. Build in Release and run `ctest --test-dir build -C Release --output-on-failure`.
-2. Add tests for new DSP behaviour and for new parameters.
-3. Describe audible changes in the pull request, and note any change to parameter ranges or IDs, since those affect saved sessions.
+- **Preset submissions** - Share your creative presets with the community
+- **Code contributions** - How to build, test, and submit pull requests
+- **GitHub Discussions** - Join our community conversations
+- **Bug reports** - Use our structured templates for clear reporting
+- **Code of Conduct** - Our commitment to a respectful community
+
+### Before Submitting
+
+1. **Check existing issues** - Search [open issues](https://github.com/FROTH-Audio/AudioPluginSuite/issues) and [discussions](https://github.com/FROTH-Audio/AudioPluginSuite/discussions)
+2. **Build and test** - Run `cmake --build build --config Release` and `ctest`
+3. **Use templates** - Follow the appropriate template when creating issues or PRs
+
+### Issue Templates
+
+- [Bug Report](.github/ISSUE_TEMPLATE/bug_report.md) - For bugs and issues
+- [Feature Request](.github/ISSUE_TEMPLATE/feature_request.md) - For new features
+- [Preset Request](.github/ISSUE_TEMPLATE/preset_request.md) - For preset suggestions
+
+### Pull Requests
+
+Use the [PR template](.github/PULL_REQUEST_TEMPLATE.md) which includes:
+- Preset submission form
+- Code contribution checklist
+- Build and test requirements
+
+**Note:** For code changes, ensure your PR passes all CI checks on both Windows and macOS.
 
 ## Support development
 
