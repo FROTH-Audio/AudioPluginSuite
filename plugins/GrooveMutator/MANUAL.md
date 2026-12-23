@@ -22,7 +22,7 @@ The header's **LAYOUT** strip names and switches the eight lanes' output notes a
 
 | Control | What it does |
 |---|---|
-| **Layout dropdown** | The active layout: a named map of the eight lanes' output notes. Selecting one sets the eight note parameters (the GRID NOTE dropdowns follow, sessions remember the notes). The list has a Built-in and a User section; **Custom** shows when the current notes match no layout (including right after you edit a note by hand). |
+| **Layout dropdown** | The active layout: a named map of the eight lanes' output notes. Selecting one sets the eight note parameters (the GRID NOTE dropdowns follow, sessions remember the notes). The list has a Built-in and a User section; **Custom** shows when the current notes match no layout (including right after you edit a note by hand). A preset change (and INIT) keeps the notes: the layout is your kit configuration, not preset content, so the selection stays put for the whole session; a saved session restores it. |
 | **SAVE** | Saves the current eight notes as a user layout. The name prompt is prefilled with the active layout's name; saving over an existing name asks first. Files land in `Documents/AudioSuite/GrooveMutator/NoteLayouts/<name>.xml` (one XML file per layout; the folder is created on the first save). |
 | **DELETE** | Removes the selected **user** layout after a confirmation; the lanes keep their notes and the display flips to Custom. Dimmed for built-ins — those cannot be deleted. |
 

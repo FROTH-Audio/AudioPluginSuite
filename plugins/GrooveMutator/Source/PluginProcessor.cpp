@@ -944,13 +944,41 @@ void GrooveMutatorProcessor::setPresetSelection (const SuitePresets::PresetSelec
     apvts.state.setProperty (presetSelectionProperty, SuitePresets::encodePresetSelection (selection), nullptr);
 }
 
+juce::StringArray GrooveMutatorProcessor::getPresetStickyParameterIds() const
+{
+    juce::StringArray ids;
+    for (const auto* id : trackNoteIds)
+        ids.add (id);
+    return ids;
+}
+
 void GrooveMutatorProcessor::applyPresetState (const juce::ValueTree& tree)
 {
+    // The note layout is the user's kit configuration, not preset content: keep the
+    // eight note values across the change, so a preset (or INIT) never remaps the
+    // lanes' output notes. The header's LAYOUT selection derives from these values, so
+    // it stays consistent for the whole session. A session load
+    // (setStateInformation) still restores them.
+    std::array<float, numTracks> keptNotes {};
+    for (int lane = 0; lane < numTracks; ++lane)
+        if (auto* parameter = apvts.getParameter (trackNoteIds[lane]))
+            keptNotes[(size_t) lane] = parameter->getValue();
+
     // A preset is a delta on the default state, so resetMissing is true. The tree goes
     // through the same read path as a saved session: version check, migrations, replaceState.
     const juce::MemoryBlock block = SuiteState::detail::encodeXml (*tree.createXml());
     const auto result = SuiteState::read (block.getData(), (int) block.getSize(), apvts, stateVersion,
-                                          migrations, {}, true);
+                                          migrations,
+                                          [this, keptNotes] (const juce::ValueTree&)
+                                          {
+                                              for (int lane = 0; lane < numTracks; ++lane)
+                                                  if (auto* parameter = apvts.getParameter (trackNoteIds[lane]))
+                                                      if (std::abs (parameter->getValue()
+                                                                    - keptNotes[(size_t) lane]) > 1.0e-7f)
+                                                          parameter->setValueNotifyingHost (
+                                                              keptNotes[(size_t) lane]);
+                                          },
+                                          true);
 
     if (result == SuiteState::LoadResult::loaded)
     {

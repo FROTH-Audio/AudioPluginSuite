@@ -237,6 +237,10 @@ public:
     void setPresetSelection (const SuitePresets::PresetSelection&) override;
     static constexpr const char* presetSelectionProperty { "presetSelection" };
 
+    /** The eight note parameters are user configuration: applyPresetState keeps them,
+        so the bar's restored dirty baseline must read their live values, not defaults. */
+    juce::StringArray getPresetStickyParameterIds() const override;
+
     // The painted Steps masks ride as one state property (the lerpCurve pattern).
     static constexpr const char* stepsMasksProperty { "stepsMasks" };
 

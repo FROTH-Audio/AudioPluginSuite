@@ -572,7 +572,13 @@ the eight `trackNNote` parameters
 (`setValueNotifyingHost`), so sessions and presets recall the notes and the GRID dropdowns
 follow. The active name is **derived**, not stored: the editor matches the current eight
 values against the known layouts and shows Custom otherwise (no parameter change,
-`numControls` stays 159; no state-version bump). User layouts are XML files — one per
+`numControls` stays 159; no state-version bump). **A preset change (and INIT) keeps the
+eight note values**: `applyPresetState` saves them before the read and restores them after
+(the layout is the user's kit configuration, not preset content), so the LAYOUT selection
+stays consistent for the whole session; a session load (`setStateInformation`) still
+restores them. The preset bar's restored dirty baseline reads the live values of those
+sticky parameters through `StateHolder::getPresetStickyParameterIds()`, so a preserved
+layout does not show as a tweak. User layouts are XML files — one per
 layout, `<AudioSuiteNoteLayout formatVersion="1" name="…">` with eight `<Note lane value>`
 elements, values 24–96, every lane exactly once — under
 `userDocuments/AudioSuite/GrooveMutator/NoteLayouts/` (tests redirect the folder through

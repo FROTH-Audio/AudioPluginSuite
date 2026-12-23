@@ -283,6 +283,11 @@ namespace SuitePresets
             auto& apvts = holder.getPresetStateTree();
             juce::uint64 hash = fnvOffset;
 
+            // Parameters the plugin keeps across a preset change (its user
+            // configuration, e.g. a note layout): their live value is the baseline,
+            // whether or not the preset names them.
+            const auto sticky = holder.getPresetStickyParameterIds();
+
             for (auto* parameter : apvts.processor.getParameters())
             {
                 const auto* withId = dynamic_cast<juce::AudioProcessorParameterWithID*> (parameter);
@@ -305,7 +310,9 @@ namespace SuitePresets
 
                 float normalised = parameter->getDefaultValue();
 
-                if (found)
+                if (sticky.contains (id))
+                    normalised = parameter->getValue();
+                else if (found)
                     if (auto* ranged = dynamic_cast<juce::RangedAudioParameter*> (parameter))
                         normalised = ranged->convertTo0to1 (denormalised);
 

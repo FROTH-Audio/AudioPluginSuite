@@ -100,6 +100,12 @@ namespace SuitePresets
             behaving as before: no selection, nothing recorded. */
         virtual PresetSelection getPresetSelection() const { return {}; }
         virtual void setPresetSelection (const PresetSelection&) {}
+
+        /** Parameters a plugin treats as user configuration: applyPresetState leaves
+            them untouched, so a preset that does not name them must not read them as
+            defaults in the bar's restored dirty baseline. The default keeps every
+            existing plugin's behaviour: nothing is sticky. */
+        virtual juce::StringArray getPresetStickyParameterIds() const { return {}; }
     };
 
     /** True when the embedded factory bank is compiled in (SUITE_PRESET_BANK). Lets tests and

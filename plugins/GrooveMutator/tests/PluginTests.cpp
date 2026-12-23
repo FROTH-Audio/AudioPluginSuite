@@ -1257,6 +1257,52 @@ namespace
         pass ("testLayoutDrivesDeliveredNotes");
     }
 
+    void testLayoutSurvivesPresetChange()
+    {
+        Processor processor;
+
+        auto noteOf = [&processor] (int lane)
+        {
+            auto* parameter = processor.apvts.getParameter (Processor::trackNoteIds[lane]);
+            assert (parameter != nullptr);
+            return juce::roundToInt (parameter->convertFrom0to1 (parameter->getValue()));
+        };
+
+        NoteLayout::Layout layout;
+        layout.name = "X";
+        for (int lane = 0; lane < NoteLayout::numLanes; ++lane)
+            layout.notes[(size_t) lane] = 60 + lane;
+        NoteLayout::applyToParameters (processor.apvts, layout);
+
+        // A preset is a delta that names one parameter and resets the rest. The note
+        // layout is the user's kit configuration, so the eight notes stay put.
+        juce::ValueTree preset ("PARAMETERS");
+        juce::ValueTree param ("PARAM");
+        param.setProperty ("id", Processor::chaosId, nullptr);
+        param.setProperty ("value", 77.0, nullptr);
+        preset.addChild (param, -1, nullptr);
+
+        processor.applyPresetState (preset);
+        for (int lane = 0; lane < NoteLayout::numLanes; ++lane)
+            assert (noteOf (lane) == 60 + lane);
+
+        // INIT keeps it too: the layout is session configuration, not preset content.
+        processor.applyPresetState (juce::ValueTree ("PARAMETERS"));
+        for (int lane = 0; lane < NoteLayout::numLanes; ++lane)
+            assert (noteOf (lane) == 60 + lane);
+
+        // A session load is not a preset: it restores the notes saved with the session.
+        juce::MemoryBlock session;
+        processor.getStateInformation (session);
+        setParameter (processor.apvts, Processor::trackNoteIds[0], 50.0f);
+        assert (noteOf (0) == 50);
+        processor.setStateInformation (session.getData(), (int) session.getSize());
+        for (int lane = 0; lane < NoteLayout::numLanes; ++lane)
+            assert (noteOf (lane) == 60 + lane);
+
+        pass ("testLayoutSurvivesPresetChange");
+    }
+
     void testLayoutEditorFlow()
     {
         ScopedFolderOverride override;
@@ -1330,6 +1376,18 @@ namespace
         assert (gm.currentLayoutName() == "MPC A01-A08");
         // The combo's own display follows the applied layout (the derive reads the
         // parameter values directly — the raw-value atomics lag one notification behind).
+        assert (combo->getText() == "MPC A01-A08");
+
+        // A preset change keeps the selection: the processor preserves the eight note
+        // parameters, so the derived display does not move.
+        juce::ValueTree preset ("PARAMETERS");
+        juce::ValueTree param ("PARAM");
+        param.setProperty ("id", Processor::chaosId, nullptr);
+        param.setProperty ("value", 77.0, nullptr);
+        preset.addChild (param, -1, nullptr);
+        processor.applyPresetState (preset);
+        juce::MessageManager::getInstance()->runDispatchLoopUntil (50);
+        assert (gm.currentLayoutName() == "MPC A01-A08");
         assert (combo->getText() == "MPC A01-A08");
 
         processor.editorBeingDeleted (editor.get());
@@ -1408,6 +1466,7 @@ int main()
     testLayoutRejectsInvalidFiles();
     testLayoutAppliesToParameters();
     testLayoutDrivesDeliveredNotes();
+    testLayoutSurvivesPresetChange();
     testLayoutEditorFlow();
 
     std::puts ("All Groove Mutator plugin tests passed.");

@@ -92,6 +92,39 @@ int main()
         PresetTest::runSelectionSurvivesReopen (processor);
     }
 
+    // The note layout is sticky: a preset restored in a reopened editor is not dirty
+    // just because the notes differ from the preset's defaults (the bar's baseline
+    // reads the live values of getPresetStickyParameterIds).
+    {
+        GrooveMutatorProcessor processor;
+
+        auto* note = processor.apvts.getParameter (GrooveMutatorProcessor::trackNoteIds[0]);
+        assert (note != nullptr);
+        note->setValueNotifyingHost (note->convertTo0to1 (60.0f));
+
+        std::unique_ptr<juce::AudioProcessorEditor> editor (processor.createEditorAndMakeActive());
+        assert (editor != nullptr);
+        auto* bar = PresetTest::findBar (editor.get());
+        assert (bar != nullptr);
+        bar->selectPreset (0);
+        juce::MessageManager::getInstance()->runDispatchLoopUntil (100);
+        assert (! bar->isPresetDirty());
+
+        processor.editorBeingDeleted (editor.get());
+        editor.reset();
+
+        editor.reset (processor.createEditorAndMakeActive());
+        bar = PresetTest::findBar (editor.get());
+        assert (bar != nullptr);
+        juce::MessageManager::getInstance()->runDispatchLoopUntil (100);
+        assert (! bar->isPresetDirty());
+
+        processor.editorBeingDeleted (editor.get());
+        editor.reset();
+
+        PresetTest::pass ("stickyNoteLayoutIsNotDirty");
+    }
+
 #if SUITE_PRESET_BANK_AS_PROGRAMS
     {
         GrooveMutatorProcessor processor;
