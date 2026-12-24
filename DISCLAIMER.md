@@ -1,20 +1,26 @@
 # Disclaimer
 
-FROTH Audio and the author of this software accept no liability for any damage or loss
-caused by the use of these products.
+**Version 1.1 — 2026-12-23**
+
+FROTH Audio is the brand under which the author publishes this software. "The author"
+refers to the natural person who wrote and maintains these plugins. FROTH Audio and the
+author accept no liability for any damage or loss caused by the use of these products.
 
 ## No warranty
 
-These plugins are free software, provided "as is", without warranty of any kind, express or
-implied, including but not limited to the warranties of merchantability, fitness for a
-particular purpose, title and non-infringement. You use them at your own risk.
+These plugins are free software, licensed under the GNU General Public License v3.0
+(see LICENSE). "Free" means free as in freedom, not free of charge: you may be charged
+for copies, and the license does not restrict how you distribute them. They are provided
+"as is", without warranty of any kind, express or implied, including but not limited to
+the warranties of merchantability, fitness for a particular purpose, title and
+non-infringement. You use them at your own risk.
 
 ## Limitation of liability
 
-To the maximum extent permitted by applicable law, FROTH Audio and the author are not liable
-for any claim, damage, loss or other liability, whether in contract, tort (including
-negligence) or otherwise, arising from or in connection with the software or its use. This
-includes, without limitation:
+To the maximum extent permitted by applicable law, FROTH Audio and the author are not
+liable for any claim, damage, loss or other liability, whether in contract, tort
+(including negligence) or otherwise, arising from or in connection with the software or
+its use. This includes, without limitation:
 
 - hearing damage, or damage to speakers, headphones, audio interfaces or other equipment,
   from loud audio output;
@@ -32,56 +38,56 @@ LICENSE), or any liability that mandatory law does not allow to be excluded (for
 for intent, gross negligence, or injury to life, body or health where the law forbids it).
 If any part of this notice is held invalid, the remaining parts stay in effect.
 
-## Indemnification
+## Source code and reverse engineering
 
-If your use of or modification of these plugins violates any third-party rights or causes 
-FROTH Audio to receive a claim arising from your actions, you agree to defend, indemnify, 
-and hold harmless FROTH Audio and the author from any resulting claims, damages, or expenses.
+The complete source code for these plugins is available under the GNU GPL v3.0. You are
+free to study, modify and redistribute it as the license permits. Reverse engineering for
+the purpose of interoperability is permitted where applicable law allows it (for example
+under DMCA §1201(f) or EU Copyright Directive Article 6).
 
-## Reverse Engineering and Decompilation
+## Your responsibility
 
-Except as expressly permitted by applicable law (such as for interoperability purposes under 
-the DMCA §1201(f) or EU Copyright Directive Article 6), you may not reverse engineer, 
-decompile, disassemble, or attempt to derive the source code from any compiled version of 
-these plugins. This prohibition does not apply when doing so is required to exercise rights 
-granted under this License.
+You are responsible for your own use of these plugins and for ensuring that your use
+complies with applicable law and the rights of third parties.
 
-## Prohibited Uses
+## Copyright claims
 
-You may not use these plugins for:
-- Circumventing any access controls or copy protection;
-- Distributing modified versions without providing source code as required by GPLv3;
-- Any illegal activity or purpose prohibited by applicable law.
+FROTH Audio respects the intellectual property rights of others. If you believe any
+content in this repository (https://github.com/FROTH-Audio/AudioPluginSuite) infringes
+your copyright, please contact us at tfroehlich82@gmx.ch with:
 
-## Copyright Claims (DMCA)
-
-FROTH Audio respects the intellectual property rights of others. If you believe any content 
-on our GitHub repository (https://github.com/FROTH-Audio/AudioPluginSuite) infringes your 
-copyright, please contact us at tfroehlich82@gmx.ch with:
 1. Identification of the copyrighted work
 2. Identification of the allegedly infringing material and its location
 3. Statement of good faith belief that the use is not authorized
 4. Your contact information
 5. Signature
 
-We will respond promptly to valid claims in accordance with 17 U.S.C. § 512.
+We will review and respond in good faith. You may also report infringement through
+GitHub's own DMCA process.
 
-## Data Privacy
+## Data privacy
 
-These plugins do not collect, transmit, or store any user data. No audio data, session files, 
-or usage information is sent to external servers. This policy may be updated; check the 
-documentation before use.
+These plugins do not collect or transmit any data. They store your preferences (tooltip
+settings, fallback tempo, and folder paths) locally on your machine in an XML file under
+your application-data folder. No audio data, session files, or usage information is sent
+to external servers.
+
+## Bundled samples
+
+The audio samples bundled with these plugins are original works created by the author and
+are released under the GNU GPL v3.0, like the rest of the project.
 
 ## Trademarks and affiliation
 
 These plugins are independent products. They are not affiliated with, endorsed by or
 sponsored by any DAW, drum library, sampler or hardware manufacturer. Product names and
-trademarks (including VST and the names of third-party instruments mentioned in the
-documentation) belong to their respective owners and are used only to describe
-compatibility.
+trademarks (including VST, a trademark of Steinberg Media Technologies GmbH, JUCE, and
+the names of third-party instruments mentioned in the documentation) belong to their
+respective owners and are used only to describe compatibility. FROTH Audio and the plugin
+names are the author's own marks; no rights are granted to them beyond the license terms
+for the software itself.
 
-## Governing Law
+## Governing law
 
-This disclaimer shall be governed by the laws of Switzerland. The parties agree 
-to submit to the exclusive jurisdiction of the courts located in Switzerland or resolve 
-disputes through binding arbitration.
+This notice is governed by the laws of Switzerland. The courts of Switzerland have
+exclusive jurisdiction over any dispute arising from it.
